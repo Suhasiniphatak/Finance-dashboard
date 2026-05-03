@@ -1,24 +1,34 @@
-import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer } from 'recharts';
+import {
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+} from "recharts";
 
 const data = [
-  { month: 'Jan', value: 3000 },
-  { month: 'Feb', value: 4500 },
-  { month: 'Mar', value: 3800 },
-  { month: 'Apr', value: 5000 },
+  { month: "Jun", value: 3000 },
+  { month: "Jul", value: 4500 },
+  { month: "Aug", value: 2800 },
+  { month: "Sep", value: 5200 },
 ];
 
-export function ChartSection() {
+function ChartSection() {
   return (
-    <div className="bg-white rounded-2xl p-5 h-80">
-      <h2 className="font-semibold mb-4">Budget Overview</h2>
-      <ResponsiveContainer width="100%" height="90%">
+    <div className="bg-white rounded-3xl p-6 h-[300px]">
+      <h3 className="font-bold text-xl mb-4">Budget Overview</h3>
+
+      <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data}>
           <XAxis dataKey="month" />
           <YAxis />
+          <Tooltip />
           <Bar dataKey="value" />
         </BarChart>
       </ResponsiveContainer>
     </div>
   );
 }
+
 export default ChartSection;

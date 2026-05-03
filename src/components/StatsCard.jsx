@@ -1,9 +1,15 @@
-function StatsCard({ title, amount }) {
+function StatsCard() {
+  const cards = ["Balance", "Cards", "Spending", "Savings"];
+
   return (
-    <div className="bg-white rounded-2xl shadow-md hover:shadow-lg transition-all p-5 border border-slate-100">
-      <p className="text-gray-500">{title}</p>
-      <h2 className="text-2xl font-bold mt-2">{amount}</h2>
+    <div className="grid md:grid-cols-4 gap-4">
+      {cards.map((item) => (
+        <div key={item} className="bg-white rounded-3xl p-6 shadow-sm">
+          <p className="text-slate-500">{item}</p>
+          <h3 className="text-3xl font-bold mt-3">$63,481</h3>
+        </div>
+      ))}
     </div>
-  );
+  );    
 }
 export default StatsCard;

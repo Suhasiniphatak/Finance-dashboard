@@ -1,19 +1,30 @@
 import { LayoutDashboard, CreditCard, ArrowLeftRight, Settings } from 'lucide-react';
 
 function Sidebar() {
+  const nav = [
+    [LayoutDashboard, 'Dashboard'],
+    [CreditCard, 'Cards'],
+    [ArrowLeftRight, 'Transactions'],
+    [Settings, 'Settings'],
+  ];
+
   return (
-    <aside className="bg-slate-900 text-white rounded-2xl p-6">
-      <h2 className="text-xl font-bold mb-6">Finance App</h2>
-      <div className="mb-8 p-3 bg-white/10 rounded-xl text-sm">
-        Alex Johnson<br />
-        <span className="text-gray-300">Premium User</span>
+    <aside className="bg-[#07122f] text-white rounded-3xl p-6 min-h-[95vh]">
+      <h2 className="text-2xl font-bold mb-8">Finance App</h2>
+
+      <div className="bg-white/10 rounded-2xl p-4 mb-8">
+        <p className="font-semibold">Alex Johnson</p>
+        <p className="text-sm text-slate-300">Premium User</p>
       </div>
-      <nav className="space-y-3">
-        <p className="flex items-center gap-2"><LayoutDashboard size={18}/> Dashboard</p>
-        <p className="flex items-center gap-2"><CreditCard size={18}/> Cards</p>
-        <p className="flex items-center gap-2"><ArrowLeftRight size={18}/> Transactions</p>
-        <p className="flex items-center gap-2"><Settings size={18}/> Settings</p>
-      </nav>
+
+      <div className="space-y-3">
+        {nav.map(([Icon, label]) => (
+          <div key={label} className="flex gap-3 items-center px-4 py-3 rounded-xl hover:bg-white/10 cursor-pointer">
+            <Icon size={20} />
+            <span>{label}</span>
+          </div>
+        ))}
+      </div>
     </aside>
   );
 }
